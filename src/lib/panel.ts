@@ -32,13 +32,14 @@ export async function getPanelSettings(): Promise<PanelSettings> {
 export async function updatePanelSettings(
   patch: Partial<Pick<PanelSettings, "media_mode" | "tv_url" | "ads">>,
 ): Promise<void> {
-  const payload: Record<string, unknown> = {
-    ...patch,
-    updated_at: new Date().toISOString(),
-  };
   const { error } = await supabase
     .from("panel_settings")
-    .update(payload)
+    .update({
+      ...(patch.media_mode !== undefined ? { media_mode: patch.media_mode } : {}),
+      ...(patch.tv_url !== undefined ? { tv_url: patch.tv_url } : {}),
+      ...(patch.ads !== undefined ? { ads: patch.ads as unknown as never } : {}),
+      updated_at: new Date().toISOString(),
+    })
     .eq("id", 1);
   if (error) throw error;
 }
