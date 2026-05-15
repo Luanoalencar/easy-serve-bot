@@ -14,7 +14,63 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      panel_settings: {
+        Row: {
+          ads: Json
+          id: number
+          media_mode: string
+          tv_url: string | null
+          updated_at: string
+        }
+        Insert: {
+          ads?: Json
+          id?: number
+          media_mode?: string
+          tv_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          ads?: Json
+          id?: number
+          media_mode?: string
+          tv_url?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      tickets: {
+        Row: {
+          called_at: string | null
+          code: string
+          counter: string | null
+          created_at: string
+          id: string
+          priority: boolean
+          service: string
+          status: string
+        }
+        Insert: {
+          called_at?: string | null
+          code: string
+          counter?: string | null
+          created_at?: string
+          id?: string
+          priority?: boolean
+          service: string
+          status?: string
+        }
+        Update: {
+          called_at?: string | null
+          code?: string
+          counter?: string | null
+          created_at?: string
+          id?: string
+          priority?: boolean
+          service?: string
+          status?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
