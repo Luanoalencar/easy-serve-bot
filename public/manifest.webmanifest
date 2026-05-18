@@ -1,0 +1,23 @@
+{
+  "name": "Clínica Aurora — Totem",
+  "short_name": "Clínica Totem",
+  "description": "Totem de senhas, painel de chamada e console de atendimento.",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0f1f24",
+  "theme_color": "#0f6878",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Totem",       "url": "/",            "short_name": "Totem" },
+    { "name": "Painel",      "url": "/painel",      "short_name": "Painel" },
+    { "name": "Atendimento", "url": "/atendimento", "short_name": "Atendimento" }
+  ]
+}
