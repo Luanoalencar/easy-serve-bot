@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { isLan, lanFetch } from "./lan-client";
 
 export type MediaMode = "ads" | "tv" | "off";
 
@@ -17,6 +18,8 @@ export type PanelSettings = {
 };
 
 export async function getPanelSettings(): Promise<PanelSettings> {
+  if (isLan()) return lanFetch<PanelSettings>("/api/panel");
+
   const { data, error } = await supabase
     .from("panel_settings")
     .select("*")
@@ -32,6 +35,11 @@ export async function getPanelSettings(): Promise<PanelSettings> {
 export async function updatePanelSettings(
   patch: Partial<Pick<PanelSettings, "media_mode" | "tv_url" | "ads">>,
 ): Promise<void> {
+  if (isLan()) {
+    await lanFetch("/api/panel", { method: "PATCH", body: patch });
+    return;
+  }
+
   const { error } = await supabase
     .from("panel_settings")
     .update({
