@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { isLan, lanFetch } from "./lan-client";
 
 export type ServiceKey = "consulta" | "retorno" | "exames" | "vacina";
 export type Status = "waiting" | "called" | "done" | "cancelled";
@@ -34,6 +35,13 @@ export async function issueTicket(
   service: ServiceKey,
   priority: boolean,
 ): Promise<Ticket> {
+  if (isLan()) {
+    return lanFetch<Ticket>("/api/tickets", {
+      method: "POST",
+      body: { service, priority },
+    });
+  }
+
   const { count, error: cErr } = await supabase
     .from("tickets")
     .select("id", { count: "exact", head: true })
@@ -54,6 +62,8 @@ export async function issueTicket(
 }
 
 export async function getWaiting(): Promise<Ticket[]> {
+  if (isLan()) return lanFetch<Ticket[]>("/api/tickets/waiting");
+
   const { data, error } = await supabase
     .from("tickets")
     .select("*")
@@ -66,6 +76,8 @@ export async function getWaiting(): Promise<Ticket[]> {
 }
 
 export async function getRecentCalls(limit = 6): Promise<Ticket[]> {
+  if (isLan()) return lanFetch<Ticket[]>(`/api/tickets/recent?limit=${limit}`);
+
   const { data, error } = await supabase
     .from("tickets")
     .select("*")
@@ -78,6 +90,13 @@ export async function getRecentCalls(limit = 6): Promise<Ticket[]> {
 }
 
 export async function callNext(counter: string, service?: ServiceKey): Promise<Ticket | null> {
+  if (isLan()) {
+    return lanFetch<Ticket | null>("/api/tickets/call-next", {
+      method: "POST",
+      body: { counter, service },
+    });
+  }
+
   let q = supabase
     .from("tickets")
     .select("*")
@@ -104,6 +123,10 @@ export async function callNext(counter: string, service?: ServiceKey): Promise<T
 }
 
 export async function recallTicket(id: string): Promise<void> {
+  if (isLan()) {
+    await lanFetch(`/api/tickets/${id}/recall`, { method: "POST" });
+    return;
+  }
   const { error } = await supabase
     .from("tickets")
     .update({ called_at: new Date().toISOString() })
@@ -112,6 +135,10 @@ export async function recallTicket(id: string): Promise<void> {
 }
 
 export async function markDone(id: string): Promise<void> {
+  if (isLan()) {
+    await lanFetch(`/api/tickets/${id}/done`, { method: "POST" });
+    return;
+  }
   const { error } = await supabase.from("tickets").update({ status: "done" }).eq("id", id);
   if (error) throw error;
 }
