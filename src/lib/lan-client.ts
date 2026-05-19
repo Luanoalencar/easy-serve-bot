@@ -96,12 +96,9 @@ export function subscribeRealtime(
   let ch = supabase.channel(channelName);
   const tableMap: Record<Topic, string> = { tickets: "tickets", panel: "panel_settings" };
   for (const t of topics) {
-    ch = ch.on(
-      // @ts-expect-error supabase typing for postgres_changes
-      "postgres_changes",
-      { event: "*", schema: "public", table: tableMap[t] },
-      onChange,
-    );
+    ch = (ch as unknown as {
+      on: (e: string, opts: unknown, cb: () => void) => typeof ch;
+    }).on("postgres_changes", { event: "*", schema: "public", table: tableMap[t] }, onChange);
   }
   ch.subscribe();
   return () => {
