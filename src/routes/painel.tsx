@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { subscribeRealtime } from "@/lib/lan-client";
 import { SERVICES, getRecentCalls, getWaiting, type Ticket } from "@/lib/queue";
 import { getPanelSettings, type PanelSettings, type Ad } from "@/lib/panel";
 import { AppNav } from "@/components/app-nav";
@@ -55,19 +55,11 @@ function PanelView() {
 
     loadAll();
 
-    const ch = supabase
-      .channel("panel-live")
-      .on("postgres_changes", { event: "*", schema: "public", table: "tickets" }, loadAll)
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "panel_settings" },
-        loadAll,
-      )
-      .subscribe();
+    const unsub = subscribeRealtime(["tickets", "panel"], loadAll, "panel-live");
 
     return () => {
       live = false;
-      supabase.removeChannel(ch);
+      unsub();
     };
   }, []);
 

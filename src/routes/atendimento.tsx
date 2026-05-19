@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { subscribeRealtime } from "@/lib/lan-client";
 import {
   SERVICES,
   callNext,
@@ -63,14 +63,10 @@ function AttendantConsole() {
       }
     };
     sync();
-    const ch = supabase
-      .channel("attendant")
-      .on("postgres_changes", { event: "*", schema: "public", table: "tickets" }, sync)
-      .on("postgres_changes", { event: "*", schema: "public", table: "panel_settings" }, sync)
-      .subscribe();
+    const unsub = subscribeRealtime(["tickets", "panel"], sync, "attendant");
     return () => {
       live = false;
-      supabase.removeChannel(ch);
+      unsub();
     };
   }, []);
 

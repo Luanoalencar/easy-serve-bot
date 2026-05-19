@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { SERVICES, type ServiceKey, issueTicket, type Ticket, getWaiting } from "@/lib/queue";
-import { supabase } from "@/integrations/supabase/client";
+import { subscribeRealtime } from "@/lib/lan-client";
 import { AppNav } from "@/components/app-nav";
 
 export const Route = createFileRoute("/")({
@@ -340,13 +340,10 @@ function useWaitingCount() {
       }
     };
     sync();
-    const ch = supabase
-      .channel("kiosk-waiting")
-      .on("postgres_changes", { event: "*", schema: "public", table: "tickets" }, sync)
-      .subscribe();
+    const unsub = subscribeRealtime(["tickets"], sync, "kiosk-waiting");
     return () => {
       live = false;
-      supabase.removeChannel(ch);
+      unsub();
     };
   }, []);
   return n;
@@ -363,13 +360,10 @@ function useAhead(ticketId: string, priority: boolean) {
       setAhead(Math.max(0, idx === -1 ? list.filter((t) => priority ? t.priority : true).length : idx));
     };
     sync();
-    const ch = supabase
-      .channel(`ahead-${ticketId}`)
-      .on("postgres_changes", { event: "*", schema: "public", table: "tickets" }, sync)
-      .subscribe();
+    const unsub = subscribeRealtime(["tickets"], sync, `ahead-${ticketId}`);
     return () => {
       live = false;
-      supabase.removeChannel(ch);
+      unsub();
     };
   }, [ticketId, priority]);
   return ahead;
