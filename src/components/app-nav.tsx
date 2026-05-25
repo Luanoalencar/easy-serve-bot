@@ -9,7 +9,7 @@ const NAV = [
 export function AppNav() {
   const path = useRouterState({ select: (s) => s.location.pathname });
   return (
-    <nav className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-card/90 backdrop-blur border border-border rounded-full shadow-[var(--shadow-soft)] px-1.5 py-1.5 flex gap-1 text-sm">
+    <nav className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-card/90 backdrop-blur border border-border rounded-full shadow-[var(--shadow-soft)] px-1.5 py-1.5 flex text-sm gap-[3px]">
       {NAV.map((n) => {
         const active = path === n.to;
         return (
