@@ -68,7 +68,7 @@ function PanelView() {
 
   return (
     <main className="min-h-screen bg-background flex flex-col">
-      <header className="px-10 pt-8 pb-4 flex items-center justify-between">
+      <header className="px-5 md:px-10 pt-6 md:pt-8 pb-4 flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-3">
           <div className="h-12 w-12 rounded-2xl bg-primary text-primary-foreground grid place-items-center">
             <Pulse />
