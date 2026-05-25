@@ -58,7 +58,7 @@ function Kiosk() {
   return (
     <main className="min-h-screen bg-background flex flex-col">
       <Header now={now} />
-      <section className="flex-1 flex items-stretch justify-center px-8 pb-20">
+      <section className="flex-1 flex items-stretch justify-center px-5 md:px-8 pb-24">
         <div className="w-full max-w-5xl flex flex-col">
           {step === "welcome" && <Welcome onStart={() => setStep("service")} />}
           {step === "service" && (
