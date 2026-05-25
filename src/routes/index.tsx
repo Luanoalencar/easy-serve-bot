@@ -58,7 +58,7 @@ function Kiosk() {
   return (
     <main className="min-h-screen bg-background flex flex-col">
       <Header now={now} />
-      <section className="flex-1 flex items-stretch justify-center px-8 pb-20">
+      <section className="flex-1 flex items-stretch justify-center px-5 md:px-8 pb-24">
         <div className="w-full max-w-5xl flex flex-col">
           {step === "welcome" && <Welcome onStart={() => setStep("service")} />}
           {step === "service" && (
@@ -89,7 +89,7 @@ function Kiosk() {
 
 function Header({ now }: { now: Date }) {
   return (
-    <header className="px-8 pt-8 pb-6 flex items-center justify-between">
+    <header className="px-5 md:px-8 pt-6 md:pt-8 pb-4 md:pb-6 flex items-center justify-between gap-3 flex-wrap">
       <div className="flex items-center gap-3">
         <div className="h-12 w-12 rounded-2xl bg-primary text-primary-foreground grid place-items-center shadow-[var(--shadow-soft)]">
           <Cross />
@@ -119,7 +119,7 @@ function Welcome({ onStart }: { onStart: () => void }) {
         <p className="text-sm uppercase tracking-[0.22em] text-primary font-semibold">
           Bem-vindo(a)
         </p>
-        <h2 className="mt-4 text-6xl md:text-7xl font-display text-foreground leading-[0.95]">
+        <h2 className="mt-4 text-5xl md:text-6xl lg:text-7xl font-display text-foreground leading-[0.95]">
           Retire sua senha
           <span className="block italic text-primary">em poucos toques.</span>
         </h2>
@@ -128,7 +128,7 @@ function Welcome({ onStart }: { onStart: () => void }) {
         </p>
         <button
           onClick={onStart}
-          className="mt-12 group inline-flex items-center gap-4 rounded-3xl bg-primary px-12 py-7 text-primary-foreground text-2xl font-semibold shadow-[var(--shadow-glow)] transition-transform active:scale-[0.98] hover:translate-y-[-2px]"
+          className="mt-10 md:mt-12 group inline-flex items-center gap-4 rounded-3xl bg-primary px-10 md:px-12 py-6 md:py-7 text-primary-foreground text-xl md:text-2xl font-semibold shadow-[var(--shadow-glow)] transition-transform active:scale-[0.98] hover:translate-y-[-2px]"
         >
           Toque para começar
           <span className="h-10 w-10 rounded-full bg-primary-foreground/15 grid place-items-center transition-transform group-hover:translate-x-1">

@@ -68,7 +68,7 @@ function PanelView() {
 
   return (
     <main className="min-h-screen bg-background flex flex-col">
-      <header className="px-10 pt-8 pb-4 flex items-center justify-between">
+      <header className="px-5 md:px-10 pt-6 md:pt-8 pb-4 flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-3">
           <div className="h-12 w-12 rounded-2xl bg-primary text-primary-foreground grid place-items-center">
             <Pulse />
@@ -90,7 +90,7 @@ function PanelView() {
         </div>
       </header>
 
-      <section className="flex-1 grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-6 px-10 pb-10">
+      <section className="flex-1 grid grid-cols-1 md:grid-cols-[1.15fr_1fr] gap-5 md:gap-6 px-5 md:px-10 pb-24 md:pb-10">
         {/* Left: current call + previous */}
         <div className="flex flex-col gap-6">
           <CurrentCall ticket={current} flashing={!!flash} />
@@ -133,7 +133,7 @@ function CurrentCall({ ticket, flashing }: { ticket: Ticket | null; flashing: bo
       <p className="text-sm uppercase tracking-[0.28em] opacity-85">
         {ticket.priority ? "Senha prioritária" : "Chamando agora"}
       </p>
-      <p className="mt-4 font-display text-[10rem] xl:text-[12rem] leading-[0.85] tabular-nums">
+      <p className="mt-4 font-display text-[7rem] md:text-[10rem] xl:text-[12rem] leading-[0.85] tabular-nums">
         {ticket.code}
       </p>
       <div className="mt-6 inline-flex items-center gap-3 rounded-full bg-white/15 px-6 py-3 text-xl backdrop-blur">
