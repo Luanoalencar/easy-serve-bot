@@ -106,7 +106,7 @@ function AttendantConsole() {
         </div>
       </header>
 
-      <section className="px-8 grid gap-6 grid-cols-1 lg:grid-cols-[1.2fr_1fr]">
+      <section className="px-5 md:px-8 grid gap-5 md:gap-6 grid-cols-1 md:grid-cols-[1.2fr_1fr]">
         {/* Call panel */}
         <div className="space-y-6">
           <div className="rounded-3xl bg-card border border-border p-6 shadow-[var(--shadow-soft)]">
