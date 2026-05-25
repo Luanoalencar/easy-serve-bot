@@ -88,7 +88,7 @@ function AttendantConsole() {
 
   return (
     <main className="min-h-screen bg-background pb-24">
-      <header className="px-8 pt-8 pb-4 flex items-center justify-between flex-wrap gap-4">
+      <header className="px-5 md:px-8 pt-6 md:pt-8 pb-4 flex items-center justify-between flex-wrap gap-4">
         <div>
           <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
             Clínica Aurora
