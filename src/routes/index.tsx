@@ -119,7 +119,7 @@ function Welcome({ onStart }: { onStart: () => void }) {
         <p className="text-sm uppercase tracking-[0.22em] text-primary font-semibold">
           Bem-vindo(a)
         </p>
-        <h2 className="mt-4 text-6xl md:text-7xl font-display text-foreground leading-[0.95]">
+        <h2 className="mt-4 text-5xl md:text-6xl lg:text-7xl font-display text-foreground leading-[0.95]">
           Retire sua senha
           <span className="block italic text-primary">em poucos toques.</span>
         </h2>
