@@ -19,10 +19,10 @@ export const SERVICES: Record<
   ServiceKey,
   { label: string; prefix: string; description: string }
 > = {
-  consulta: { label: "Consulta", prefix: "En", description: "Atendimento médico agendado" },
-  retorno: { label: "Retorno", prefix: "R", description: "Revisão pós-consulta" },
-  exames: { label: "Exames", prefix: "E", description: "Coleta e exames clínicos" },
-  vacina: { label: "Vacinação", prefix: "V", description: "Sala de imunização" },
+  consulta: { label: "Encaixe", prefix: "En", description: "Encaixe médico " },
+  retorno: { label: "Resultado", prefix: "R", description: "Resultado de exame" },
+  exames: { label: "Exames", prefix: "E", description: "Atendimento médico agendado" },
+  vacina: { label: "Agendamento", prefix: "A", description: "Agendar exame" },
 };
 
 const startOfTodayIso = () => {
