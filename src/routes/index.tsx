@@ -128,7 +128,7 @@ function Welcome({ onStart }: { onStart: () => void }) {
         </p>
         <button
           onClick={onStart}
-          className="mt-12 group inline-flex items-center gap-4 rounded-3xl bg-primary px-12 py-7 text-primary-foreground text-2xl font-semibold shadow-[var(--shadow-glow)] transition-transform active:scale-[0.98] hover:translate-y-[-2px]"
+          className="mt-10 md:mt-12 group inline-flex items-center gap-4 rounded-3xl bg-primary px-10 md:px-12 py-6 md:py-7 text-primary-foreground text-xl md:text-2xl font-semibold shadow-[var(--shadow-glow)] transition-transform active:scale-[0.98] hover:translate-y-[-2px]"
         >
           Toque para começar
           <span className="h-10 w-10 rounded-full bg-primary-foreground/15 grid place-items-center transition-transform group-hover:translate-x-1">
