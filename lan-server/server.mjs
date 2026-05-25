@@ -45,7 +45,7 @@ db.exec(`
   VALUES (1, 'ads', '[{"title":"Bem-vindo à Clínica","subtitle":"Aguarde sua senha ser chamada"}]');
 `);
 
-const SERVICE_PREFIX = { consulta: "C", retorno: "R", exames: "E", vacina: "V" };
+const SERVICE_PREFIX = { consulta: "En", retorno: "R", exames: "E", vacina: "V" };
 const startOfTodayIso = () => {
   const d = new Date();
   d.setHours(0, 0, 0, 0);
