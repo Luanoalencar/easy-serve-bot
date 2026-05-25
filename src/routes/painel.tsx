@@ -133,7 +133,7 @@ function CurrentCall({ ticket, flashing }: { ticket: Ticket | null; flashing: bo
       <p className="text-sm uppercase tracking-[0.28em] opacity-85">
         {ticket.priority ? "Senha prioritária" : "Chamando agora"}
       </p>
-      <p className="mt-4 font-display text-[10rem] xl:text-[12rem] leading-[0.85] tabular-nums">
+      <p className="mt-4 font-display text-[7rem] md:text-[10rem] xl:text-[12rem] leading-[0.85] tabular-nums">
         {ticket.code}
       </p>
       <div className="mt-6 inline-flex items-center gap-3 rounded-full bg-white/15 px-6 py-3 text-xl backdrop-blur">
