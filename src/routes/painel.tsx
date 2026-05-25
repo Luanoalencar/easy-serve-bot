@@ -90,7 +90,7 @@ function PanelView() {
         </div>
       </header>
 
-      <section className="flex-1 grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-6 px-10 pb-10">
+      <section className="flex-1 grid grid-cols-1 md:grid-cols-[1.15fr_1fr] gap-5 md:gap-6 px-5 md:px-10 pb-24 md:pb-10">
         {/* Left: current call + previous */}
         <div className="flex flex-col gap-6">
           <CurrentCall ticket={current} flashing={!!flash} />
