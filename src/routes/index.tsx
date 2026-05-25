@@ -89,7 +89,7 @@ function Kiosk() {
 
 function Header({ now }: { now: Date }) {
   return (
-    <header className="px-8 pt-8 pb-6 flex items-center justify-between">
+    <header className="px-5 md:px-8 pt-6 md:pt-8 pb-4 md:pb-6 flex items-center justify-between gap-3 flex-wrap">
       <div className="flex items-center gap-3">
         <div className="h-12 w-12 rounded-2xl bg-primary text-primary-foreground grid place-items-center shadow-[var(--shadow-soft)]">
           <Cross />
